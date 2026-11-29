@@ -1,0 +1,8 @@
+/* Запрет приближения: разрешена только прокрутка (pan), без pinch-zoom
+   и без зума по двойному тапу */
+html,
+body {
+  touch-action: pan-x pan-y;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

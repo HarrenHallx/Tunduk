@@ -1,0 +1,168 @@
+
+.profile-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+  background: #F4F8FE;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-page h1 {
+  font-size: 26px;
+  font-weight: 750;
+  color: #0F172A;
+  margin-bottom: 10px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-field label {
+  font-size: 13px;
+  font-weight: 650;
+  color: #64748B;
+  margin-left: 3px;
+}
+
+.profile-field input {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 1.5px solid #E2EAF5;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.profile-field input::placeholder {
+  color: #A0AEC0;
+}
+
+.profile-field input:hover {
+  border-color: #BFDBFE;
+}
+
+.profile-field input:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+  background: #FFFFFF;
+}
+
+.profile-field input:disabled {
+  background: #F1F5F9;
+  cursor: not-allowed;
+}
+
+.profile-save {
+  height: 54px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.profile-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+}
+
+.profile-save:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Шапка: кнопка «назад» ---------- */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: -8px;
+}
+
+.profile-header h1 {
+  margin-bottom: 0;
+}
+
+.profile-back {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #0F172A;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Фотография профиля ---------- */
+
+.profile-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 10px;
+}
+
+.profile-photo label {
+  width: 120px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px dashed #B4D5FF;
+  border-radius: 14px;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.profile-photo label:hover {
+  border-color: #2563EB;
+  background: #F8FBFF;
+}
+
+.profile-photo label span {
+  font-size: 40px;
+  font-weight: 300;
+  color: #7DAEEA;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-photo input {
+  display: none;
+}
+
+.profile-photo p {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+}

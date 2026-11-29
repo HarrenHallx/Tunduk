@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Синий прямоугольный фон с закругленными углами -->
+  <rect width="120" height="80" rx="6" ry="6" fill="#0F60C4" />
+
+  <!-- Белая горизонтальная линия -->
+  <line x1="0" y1="40" x2="120" y2="40" stroke="#FFFFFF" stroke-width="6" />
+
+  <!-- Увеличенное центральное кольцо -->
+  <circle cx="60" cy="40" r="26" fill="#0F60C4" stroke="#FFFFFF" stroke-width="6" />
+</svg>

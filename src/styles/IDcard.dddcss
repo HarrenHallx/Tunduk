@@ -1,0 +1,742 @@
+body {
+    background-color: #B4D5FF;
+}
+
+
+
+.IDcard-header {
+    width: 100%;
+    height: 40px;
+}
+
+h2 {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    font-size: 20px;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+}
+
+.IDcard-content {
+    margin: 0 auto;
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding-bottom: 100px;
+}
+
+.IDcard-image {
+    align-items: center;
+    width: 10%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 40px;
+}
+
+.IDcard-footer {
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    font-size: 20px;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+}
+
+.IDcard-footer button {
+    width: 100%;
+    height: 50px;
+    background-color: #B4D5FF;
+    border-radius: 20px;
+    border: none;
+    font-size: 20px;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+}
+
+html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+/* Запрет прокрутки только на экране ID-карты (раньше действовал на всех
+   страницах и блокировал прокрутку главной) */
+html:has(.IDcard),
+html:has(.IDcard) body,
+html:has(.IDcard) #root {
+    overflow: hidden;
+}
+
+.IDcard {
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.IDcard-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.IDcard-image {
+    width: 100%;
+    display: block;
+}
+
+.IDcard-header-info1 {
+    position: absolute;
+    top: 4vh;
+    left: 55%;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0);
+    font-size: 10px;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    text-align: center;
+    line-height: 0.9;
+    letter-spacing: -0.8px;
+}
+
+.IDcard-header-info2 {
+    position: absolute;
+    top: 4vh;
+    left: 18%;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0);
+    font-size: 10px;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    text-align: center;
+    line-height: 0.9;
+    letter-spacing: -0.8px;
+}
+
+p {
+    background-color: rgba(255, 255, 255, 0);
+    color: #1670c4;
+    font-size: 10px;
+}
+
+.logo-wrapper {
+    position: absolute;
+    top: 4.5vh;
+    left: 9%;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0);
+    font-size: 10px;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    text-align: center;
+    line-height: 0.9;
+    letter-spacing: -0.8px;
+    align-items: center;
+    
+}
+
+.logo-wrapper2 {
+    position: absolute;
+    top: 4.5vh;
+    left: 85%;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0);
+    font-size: 10px;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    text-align: center;
+    line-height: 0.9;
+    letter-spacing: -0.8px;
+    align-items: center;
+    
+}
+
+.logo-image {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+}
+
+.logo-svg {
+    
+    width: 25px;
+    height: 15px;
+    object-fit: contain;
+    background-color: rgba(255, 255, 255, 0);
+    color: #1670c4;
+    object-fit: cover;
+
+}
+
+.IDcard-wrapper-info {
+    position: absolute;
+    top: 25vh;
+    left: 18vh;
+    z-index: 1;
+}
+
+.IDcard-wrapper-left {
+    align-items: left;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    text-align: center;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+
+
+
+.IDcard-wrapper-info {
+    position: absolute;
+    top: 25vh;
+    left: 5vh;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.IDcard-photo-info img {
+    width: 90px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.IDcard-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+}
+
+.IDcard-photo-caption {
+    font-size: 9px;
+    text-align: center;
+    
+}
+
+
+.IDcard-photo-info {
+    position: relative;
+    background: transparent;
+    line-height: 7px;
+    text-align: center;
+}
+
+.IDcard-signature {
+    margin-top: auto;
+    width: 100px;
+    height: 1000px;
+    position: absolute;
+    top: 15vh;
+    z-index: 10;
+    display: block;
+    object-fit: contain;
+    background: transparent;
+    mix-blend-mode: normal;
+    margin-top: 20px;
+}
+/* ---------- Шапка: кнопка «назад» ---------- */
+.IDcard-header {
+    position: relative;
+}
+
+.IDcard-back {
+    position: absolute;
+    left: 12px;
+    top: 18px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #141a20;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Номер стороны карты ---------- */
+.IDcard-page {
+    position: absolute;
+    right: 36px;
+    bottom: 40px;
+    z-index: 2;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #141a20;
+}
+
+/* ---------- Точки под картой ---------- */
+.IDcard-dots {
+    position: absolute;
+    left: 50%;
+    bottom: -60px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.IDcard-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #14b8a6;
+}
+
+.IDcard-dot.active {
+    width: 26px;
+}
+
+/* ---------- Нижняя панель с QR ---------- */
+.IDcard-footer {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    background-color: #F4F6F9;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+}
+
+.IDcard-qr {
+    margin-top: -70px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #1D5FC4;
+    border: 10px solid #F4F6F9;
+    box-sizing: content-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.IDcard-qr-text {
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    font-size: 17px;
+    color: #141a20;
+}
+
+/* ---------- Свайп сторон карты ---------- */
+.IDcard-swipe {
+    touch-action: pan-y;      /* горизонтальный жест отдаём свайпу */
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+.IDcard-swipe:active {
+    cursor: grabbing;
+}
+
+.IDcard-track {
+    display: grid;            /* обе стороны лежат друг на друге — стопкой */
+    width: 100%;
+}
+
+.IDcard-slide {
+    grid-area: 1 / 1;
+    position: relative;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+/* Фото и подписи полей теперь внутри стороны карты, чтобы ехать вместе с ней.
+   Координаты подобраны так, чтобы положение не изменилось. */
+.IDcard-slide .IDcard-wrapper-info {
+    top: 83px;
+    left: 31px;
+}
+
+.IDcard-dot {
+    transition: width 0.3s ease;
+}
+
+/* ---------- Сторона 2: наименования полей ---------- */
+.IDcard-back-info {
+    position: absolute;
+    top: 83px;
+    left: 35px;
+    z-index: 1;
+}
+
+
+/* Только вписываемые данные первой стороны */
+.IDcard-data-value {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    margin-top: -18px;
+    color: #000000;
+}
+
+.IDcard-label {
+    display: block;
+    color: #141a20;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+
+.IDcard-field-label {
+    display: block;
+    color: #141a20;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: -0.5px;
+}
+
+.IDcard-field-value {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+    margin-top: -18px;
+    color: #000000;
+}
+
+.IDcard-field {
+    width: 320px;
+}
+
+
+/* QR Bottom Sheet */
+
+.IDcard-qr-sheet {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 85vh;
+    height: 50dvh;
+    background: #ffffff;
+    border-radius: 28px 28px 0 0;
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.IDcard-qr-sheet.dragging {
+    transition: none;
+}
+
+.IDcard-qr-sheet-top {
+    position: relative;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 25px;
+    cursor: grab;
+}
+
+.IDcard-qr-bubble {
+    position: absolute;
+    top: -42px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background:  #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s, transform 0.3s;
+}
+
+.IDcard-qr-bubble-inner {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #2878ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.IDcard-qr-bubble-inner img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.IDcard-qr-hint {
+    color: #777b85;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.IDcard-qr-handle {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 5px;
+    border-radius: 10px;
+    background: #c8cbd2;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.IDcard-qr-sheet-content {
+    height: calc(100% - 150px);
+    padding: 20px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    color: #20232a;
+}
+
+.IDcard-qr-sheet-content h3 {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 10px 0 30px;
+}
+
+.IDcard-qr-placeholder {
+    width: 240px;
+    height: 240px;
+    border-radius: 20px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.IDcard-qr-sheet-content p {
+    margin-top: 22px;
+    font-size: 14px;
+    color: #777b85;
+    text-align: center;
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-bubble,
+.IDcard-qr-sheet.open .IDcard-qr-hint {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-bubble {
+    transform: translateX(-50%) scale(0.7);
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-handle {
+    opacity: 1;
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-sheet-top {
+    height: 55px;
+    align-items: flex-start;
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-sheet-content {
+    height: calc(100% - 55px);
+}
+
+@media (max-height: 650px) {
+    .IDcard-qr-placeholder {
+        width: 190px;
+        height: 190px;
+    }
+}
+
+
+/* QR Bottom Sheet */
+
+.IDcard-qr-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    animation: qrOverlayShow 0.3s ease forwards;
+}
+
+@keyframes qrOverlayShow {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.IDcard-qr-sheet {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 50vh;
+    height: 50dvh;
+    background: #f2f3f7;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.16);
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.IDcard-qr-sheet.dragging {
+    transition: none;
+}
+
+.IDcard-qr-sheet-top {
+    position: relative;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 25px;
+    cursor: grab;
+}
+
+.IDcard-qr-bubble {
+    position: absolute;
+    top: -42px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #2878ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s, transform 0.3s;
+}
+
+.IDcard-qr-bubble img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
+.IDcard-qr-hint {
+    color: #777b85;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+    margin-bottom: 50px;
+}
+
+.IDcard-qr-handle {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 5px;
+    border-radius: 10px;
+    background: #c8cbd2;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.IDcard-qr-sheet-content {
+    height: calc(100% - 150px);
+    padding: 10px 24px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    color: #20232a;
+}
+
+.IDcard-qr-sheet-content h3 {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 10px 0 25px;
+    
+}
+
+.IDcard-qr-placeholder {
+    width: 230px;
+    height: 230px;
+    max-width: 75vw;
+    max-height: 75vw;
+    border-radius: 16px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.IDcard-qr-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.IDcard-qr-sheet-content p {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #777b85;
+    text-align: center;
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-bubble,
+.IDcard-qr-sheet.open .IDcard-qr-hint {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-bubble {
+    transform: translateX(-50%) scale(0.7);
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-handle {
+    opacity: 1;
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-sheet-top {
+    height: 55px;
+    align-items: flex-start;
+}
+
+.IDcard-qr-sheet.open .IDcard-qr-sheet-content {
+    height: calc(100% - 55px);
+}
+
+@media (max-height: 650px) {
+    .IDcard-qr-placeholder {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+.IDcard-qr-bubble {
+    background-color: white !important;
+}
+
+.IDcard-qr-bubble-inner {
+    background-color: #2878ed !important;
+}
+

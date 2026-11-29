@@ -1,0 +1,370 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+  background-color: #FFFFFF;
+  color: #1E293B;
+}
+
+/* ---------- Каркас ---------- */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #C7DDF8 0%, #D6E7FB 45%, #DDEBFC 100%);
+  position: relative;
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+}
+
+.main-content {
+  padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Шапка ---------- */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 4px 0;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user-name {
+  font-weight: 700;
+  font-size: 16px;
+  color: #0F172A;
+}
+
+.user-chevron {
+  display: flex;
+  color: #1D5FC4;
+  font-size: 18px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 4px 10px;
+}
+
+.header-btn {
+  position: relative;
+  border: none;
+  background: none;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #1D5FC4;
+}
+
+.help-btn {
+  background: #1D5FC4;
+  color: #FFFFFF;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -3px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #E53935;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+
+/* ---------- Баннеры (под картинки) ---------- */
+.banners-scroll {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 0 16px 2px;
+  scrollbar-width: none;
+}
+
+.banners-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.banner {
+  flex: 0 0 143px;
+  height: 80px;
+  border-radius: 14px;
+  border: 2px solid #FFFFFF;
+  background: #AFCBEB;   /* видно, пока нет картинки */
+  overflow: hidden;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Поиск ---------- */
+.search-bar {
+  background: #FFFFFF;
+  border-radius: 16px;
+  height: 54px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.search-icon {
+  display: flex;
+  color: #1E293B;
+}
+
+.search-placeholder {
+  flex-grow: 1;
+  color: #8A94A6;
+  font-size: 15px;
+}
+
+.qr-icon {
+  display: flex;
+  color: #1D5FC4;
+}
+
+/* ---------- Мои штрафы ---------- */
+.action-banner {
+  background: #1F5BB5;
+  border-radius: 14px;
+  height: 54px;
+  padding: 0 18px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #FFFFFF;
+}
+
+.action-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.action-icon {
+  display: flex;
+}
+
+.action-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.action-chevron {
+  display: flex;
+  font-size: 18px;
+}
+
+/* ---------- Секции ---------- */
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-title {
+  display: block;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.help-icon-small {
+  background: #1D5FC4;
+  color: #FFFFFF;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- Мои документы ---------- */
+.documents-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.doc-card {
+  position: relative;
+  border-radius: 14px;
+  height: 78px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.id-card {
+  background: linear-gradient(135deg, #7DBBEA 0%, #9DCDF2 60%, #B4D9F5 100%);
+  padding: 10px 12px;
+}
+
+.doc-name {
+  font-weight: 700;
+  color: #FFFFFF;
+  font-size: 14px;
+}
+
+.doc-visual {
+  position: absolute;
+  right: -2px;
+  bottom: -4px;
+  display: flex;
+}
+
+.all-docs-card {
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 20px;
+}
+
+.doc-link-text {
+  font-weight: 600;
+  color: #1D5FC4;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.doc-chevron {
+  display: flex;
+  color: #1D5FC4;
+  font-size: 17px;
+}
+
+.all-docs-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-weight: 600;
+  font-size: 16px;
+  color: #1D5FC4;
+}
+
+/* ---------- Жизненные ситуации ---------- */
+.situations-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.situation-card {
+  background: #FFFFFF;
+  border-radius: 14px;
+  height: 117px;
+  padding: 12px 10px 12px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sit-icon {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.sit-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1D5FC4;
+}
+
+.sit-count {
+  margin-top: auto;
+  font-size: 13px;
+  color: #3A4150;
+}
+
+/* ---------- Нижнее меню ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: calc(10px + env(safe-area-inset-bottom)); /* над полоской «домой» на iPhone */
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 448px;
+  height: 64px;
+  background: #FFFFFF;
+  border-radius: 24px;
+  box-shadow: 0 4px 18px rgba(30, 64, 120, 0.12);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  color: #4B5563;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-icon {
+  display: flex;
+}
+
+.nav-item.active {
+  color: #1D5FC4;
+  font-weight: 700;
+}

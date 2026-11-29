@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Фон на весь экран */
+.Background {
+  background-color: #B4D5FF;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh; /* iOS Safari: видимая высота без адресной строки */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Главный экран: растягиваем на 100% ширины и высоты */
+.login-screen {
+  background-color: #B4D5FF;
+  width: 100%;
+  height: 100%;
+  max-width: 480px; /* Чтобы на планшетах/ПК выглядело аккуратно, как телефон */
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly; /* Равномерно распределяет элементы по высоте */
+  text-align: center;
+}
+
+/* Шапка (заголовок + точки) */
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -60px;
+  
+}
+
+.pin-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 70px;  
+}
+
+.pin-wrapper p {
+  color: #2C62B0;
+  font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.pin-container {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.pin-circle {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #2C62B0;
+  border-radius: 50%;
+  background: transparent;
+  transition: 0.2s;
+}
+
+.pin-circle.filled {
+  background: #2C62B0;
+  border-color: #2C62B0;
+}
+
+/* Цифровая клавиатура (сетка 3x4) */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px; /* Просторные интервалы между кнопками, как на скриншоте */
+  justify-items: center;
+  align-items: center;
+}
+
+/* Кнопки клавиатуры */
+.keypad button {
+  width: 100px !important;  /* Крупные, удобные для нажатия пальцем */
+  height: 100px !important;
+  background-color: #ffffff;
+  color: #2C62B0;
+  font-family: 'Inter', 'SF Pro Display', 'Roboto', system-ui, sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 50%;
+  font-size: 26px;
+  cursor: pointer;
+  
+  position: relative;
+  overflow: hidden; /* Обрезает волну строго по кругу */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent; /* Убирает квадратную подсветку в мобильном Chrome */
+}
+
+/* Эффект волны из центра */
+.keypad button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background-color: #B4D5FF; /* Цвет волны */
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0s, opacity 0s;
+}
+
+.keypad button:active::after {
+  transform: translate(-50%, -50%) scale(2.5);
+  opacity: 1;
+  transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+}
+
+/* Иконки внутри кнопок */
+.icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Нижняя часть (ссылки восстановления) */
+.login-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.forgot-password {
+  color: #5a5a5a;
+  font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.forgot-pin {
+  color: #2C62B0;
+  font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
