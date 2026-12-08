@@ -56,6 +56,19 @@ function IDcard({ user = {} }) {
   const sheetCurrentY = useRef(0);
   const sheetMoved = useRef(false);
 
+  // Форматирование дат: YYYY-MM-DD -> DD.MM.YYYY
+  function formatDate(date) {
+    if (!date) return '';
+
+    if (date.includes('.')) return date;
+
+    if (date.includes('-')) {
+      return date.split('-').reverse().join('.');
+    }
+
+    return date;
+  }
+
   function getSheetValues() {
     const height = window.innerHeight * 0.55;
 
@@ -241,15 +254,17 @@ function IDcard({ user = {} }) {
                     />
 
                     <span className="IDcard-photo-caption">
-                      Колу / Подпись <br />     / Signature
+                      Колу / Подпись <br /> / Signature
                     </span>
 
-                    <img
-                      src="/Signa.png"
-                      alt="Signature"
-                      className="IDcard-signature"
-                      draggable={false}
-                    />
+                    {user.signature && (
+                      <img
+                        src={user.signature}
+                        alt="Signature"
+                        className="IDcard-signature"
+                        draggable={false}
+                      />
+                    )}
                   </div>
 
                   <div className="IDcard-info-left">
@@ -272,9 +287,11 @@ function IDcard({ user = {} }) {
                     <span className="IDcard-data-value">{user.ethnicity || ''}</span>
 
                     <span className="IDcard-label">
-                      Туулган күнү / Дата рождения <br />/ Date of Birth
+                      Туулган күнү / Дата рождения <br /> / Date of Birth
                     </span>
-                    <span className="IDcard-data-value">{user.birthDate || ''}</span>
+                    <span className="IDcard-data-value">
+                      {formatDate(user.birthDate)}
+                    </span>
                   </div>
                 </div>
 
@@ -287,42 +304,46 @@ function IDcard({ user = {} }) {
                 <div className="IDcard-back-info">
                   <div className="IDcard-field">
                     <span className="IDcard-field-label">
-                      Берген мекеме / Орган выдачи <br />/ Authority
+                      Берген мекеме / Орган выдачи <br /> / Authority
                     </span>
                     <span className="IDcard-field-value">{user.authority || ''}</span>
                   </div>
 
                   <div className="IDcard-field">
                     <span className="IDcard-field-label">
-                      Берилген күнү / Дата выдачи <br />/ Date of issue
+                      Берилген күнү / Дата выдачи <br /> / Date of issue
                     </span>
-                    <span className="IDcard-data-value">{user.issueDate || ''}</span>
+                    <span className="IDcard-data-value">
+                      {formatDate(user.issueDate)}
+                    </span>
                   </div>
 
                   <div className="IDcard-field">
                     <span className="IDcard-field-label">
-                      Жеке номуру / Персональный номер <br />/ Personal number
+                      Жеке номуру / Персональный номер <br /> / Personal number
                     </span>
                     <span className="IDcard-field-value">{user.personalNumber || ''}</span>
                   </div>
 
                   <div className="IDcard-field">
                     <span className="IDcard-field-label">
-                      Документтин № / № Документа <br />/ Document №
+                      Документтин № / № Документа <br /> / Document №
                     </span>
                     <span className="IDcard-field-value">{user.documentNumber || ''}</span>
                   </div>
 
                   <div className="IDcard-field">
                     <span className="IDcard-field-label">
-                      Колдонуу мөөнөтү / Срок действия <br />/ Date of expiry
+                      Колдонуу мөөнөтү / Срок действия <br /> / Date of expiry
                     </span>
-                    <span className="IDcard-field-value">{user.expiryDate || ''}</span>
+                    <span className="IDcard-field-value">
+                      {formatDate(user.expiryDate)}
+                    </span>
                   </div>
 
                   <div className="IDcard-field">
                     <span className="IDcard-field-label">
-                      Катталган жери / Адрес прописки <br />/ Address
+                      Катталган жери / Адрес прописки <br /> / Address
                     </span>
                     <span className="IDcard-field-value">{user.address || ''}</span>
                   </div>

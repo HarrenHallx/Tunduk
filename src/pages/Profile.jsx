@@ -1,6 +1,239 @@
 
+import { useRef, useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Profile.css";
+
+function SignaturePad({ signature, onSave }) {
+  const canvasRef = useRef(null);
+  const wrapRef = useRef(null);
+
+  const drawingRef = useRef(false);
+  const pointsRef = useRef([]);
+
+  const [hasInk, setHasInk] = useState(false);
+  const [mode, setMode] = useState(() => (signature ? "preview" : "draw"));
+
+  const setupCanvas = useCallback(() => {
+    const canvas = canvasRef.current;
+    const wrap = wrapRef.current;
+
+    if (!canvas || !wrap) return;
+
+    const rect = wrap.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+
+    const width = Math.max(rect.width, 1);
+    const height = Math.max(rect.height, 1);
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(dpr, dpr);
+
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#000000";
+    ctx.fillStyle = "#000000";
+  }, []);
+
+  useEffect(() => {
+    setupCanvas();
+    window.addEventListener("resize", setupCanvas);
+    return () => window.removeEventListener("resize", setupCanvas);
+  }, [setupCanvas]);
+
+  useEffect(() => {
+    if (mode === "draw") {
+      setupCanvas();
+    }
+  }, [mode, setupCanvas]);
+
+  const getPos = (e) => {
+    const rect = canvasRef.current.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+
+  const handlePointerDown = (e) => {
+    // Рисуем только левой кнопкой мыши (у пера/пальца button === 0)
+    if (e.button !== undefined && e.button !== 0) return;
+
+    e.preventDefault();
+
+    const canvas = canvasRef.current;
+
+    if (canvas.setPointerCapture) {
+      canvas.setPointerCapture(e.pointerId);
+    }
+
+    drawingRef.current = true;
+    setHasInk(true);
+
+    const p = getPos(e);
+    pointsRef.current = [p];
+
+    const ctx = canvas.getContext("2d");
+
+    // Точка на месте касания, чтобы одиночный тап тоже оставлял след
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, ctx.lineWidth / 2, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  const handlePointerMove = (e) => {
+    if (!drawingRef.current) return;
+
+    e.preventDefault();
+
+    const ctx = canvasRef.current.getContext("2d");
+
+    const p = getPos(e);
+    const pts = pointsRef.current;
+
+    pts.push(p);
+
+    if (pts.length < 3) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      ctx.lineTo(pts[1].x, pts[1].y);
+      ctx.stroke();
+      return;
+    }
+
+    const prevMid = {
+      x: (pts[pts.length - 3].x + pts[pts.length - 2].x) / 2,
+      y: (pts[pts.length - 3].y + pts[pts.length - 2].y) / 2,
+    };
+    const mid = {
+      x: (pts[pts.length - 2].x + pts[pts.length - 1].x) / 2,
+      y: (pts[pts.length - 2].y + pts[pts.length - 1].y) / 2,
+    };
+
+    // Плавная кривая через квадратичную кривую Безье
+    ctx.beginPath();
+    ctx.moveTo(prevMid.x, prevMid.y);
+    ctx.quadraticCurveTo(
+      pts[pts.length - 2].x,
+      pts[pts.length - 2].y,
+      mid.x,
+      mid.y
+    );
+    ctx.stroke();
+  };
+
+  const handlePointerUp = () => {
+    if (!drawingRef.current) return;
+
+    const ctx = canvasRef.current.getContext("2d");
+    const pts = pointsRef.current;
+
+    // Доводим линию до последней точки
+    if (pts.length > 1) {
+      const lastMid = {
+        x: (pts[pts.length - 2].x + pts[pts.length - 1].x) / 2,
+        y: (pts[pts.length - 2].y + pts[pts.length - 1].y) / 2,
+      };
+
+      ctx.beginPath();
+      ctx.moveTo(lastMid.x, lastMid.y);
+      ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+      ctx.stroke();
+    }
+
+    drawingRef.current = false;
+    pointsRef.current = [];
+  };
+
+  const clearCanvas = () => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext("2d");
+
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+
+    pointsRef.current = [];
+    setHasInk(false);
+  };
+
+  const handleSave = () => {
+    if (!hasInk) return;
+
+    const dataUrl = canvasRef.current.toDataURL("image/png");
+    onSave(dataUrl);
+
+    clearCanvas();
+    setMode("preview");
+  };
+
+  const handleRedraw = () => {
+    clearCanvas();
+    setMode("draw");
+  };
+
+  return (
+    <div className="profile-signature">
+      <div
+        className="profile-signature-pad"
+        ref={wrapRef}
+        style={{ display: mode === "draw" ? "block" : "none" }}
+      >
+        {!hasInk && <span className="profile-signature-hint">Подпишите здесь</span>}
+
+        <canvas
+          ref={canvasRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+        />
+      </div>
+
+      {mode === "draw" ? (
+        <div className="profile-signature-actions">
+          <button
+            type="button"
+            className="profile-signature-btn profile-signature-clear"
+            onClick={clearCanvas}
+            disabled={!hasInk}
+          >
+            Очистить
+          </button>
+
+          <button
+            type="button"
+            className="profile-signature-btn profile-signature-save"
+            onClick={handleSave}
+            disabled={!hasInk}
+          >
+            Сохранить подпись
+          </button>
+        </div>
+      ) : (
+        <div className="profile-signature-preview">
+          {signature && (
+            <img src={signature} alt="Предпросмотр подписи" draggable={false} />
+          )}
+
+          <p>Подпись сохранена</p>
+
+          <button
+            type="button"
+            className="profile-signature-btn profile-signature-redraw"
+            onClick={handleRedraw}
+          >
+            Перерисовать
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Profile({ user, setUser }) {
   const navigate = useNavigate();
@@ -12,6 +245,36 @@ function Profile({ user, setUser }) {
       ...prevUser,
       [name]: value,
     }));
+  };
+
+  const handleDateChange = (e) => {
+    const { name, value } = e.target;
+
+    if (!value) {
+      setUser((prevUser) => ({
+        ...prevUser,
+        [name]: "",
+      }));
+      return;
+    }
+
+    const [year, month, day] = value.split("-");
+
+    setUser((prevUser) => ({
+      ...prevUser,
+      [name]: `${day}.${month}.${year}`,
+    }));
+  };
+
+  const dateToInput = (value) => {
+    if (!value) return "";
+
+    if (value.includes(".")) {
+      const [day, month, year] = value.split(".");
+      return `${year}-${month}-${day}`;
+    }
+
+    return value;
   };
 
   const handlePhotoChange = (e) => {
@@ -60,17 +323,40 @@ function Profile({ user, setUser }) {
     e.target.value = "";
   };
 
+  const handleSignatureSave = (dataUrl) => {
+    setUser((prevUser) => ({
+      ...prevUser,
+      signature: dataUrl,
+    }));
+  };
+
   const renderField = (name, label, placeholder, type = "text") => (
     <div className="profile-field" key={name}>
       <label htmlFor={`profile-${name}`}>{label}</label>
-      <input
-        id={`profile-${name}`}
-        type={type}
-        name={name}
-        value={user[name] || ""}
-        onChange={handleChange}
-        placeholder={placeholder}
-      />
+
+      {type === "date" ? (
+        <div className="profile-date-wrapper">
+          <input
+            id={`profile-${name}`}
+            type="date"
+            name={name}
+            value={dateToInput(user[name] || "")}
+            onChange={handleDateChange}
+          />
+          <span className="profile-date-display">
+            {user[name] || placeholder}
+          </span>
+        </div>
+      ) : (
+        <input
+          id={`profile-${name}`}
+          type={type}
+          name={name}
+          value={user[name] || ""}
+          onChange={handleChange}
+          placeholder={placeholder}
+        />
+      )}
     </div>
   );
 
@@ -117,7 +403,9 @@ function Profile({ user, setUser }) {
             onChange={handlePhotoChange}
           />
 
-          <p>{user.photo ? "Изменить фотографию" : "Добавить фотографию"}</p>
+          <p>
+            {user.photo ? "Изменить фотографию" : "Добавить фотографию"}
+          </p>
         </div>
 
         <h2>Сторона 1</h2>
@@ -138,6 +426,13 @@ function Profile({ user, setUser }) {
         {renderField("documentNumber", "Номер документа", "Введите номер документа")}
         {renderField("expiryDate", "Срок действия", "Выберите дату", "date")}
         {renderField("address", "Адрес прописки", "Введите адрес прописки")}
+
+        <h2>Подпись</h2>
+
+        <SignaturePad
+          signature={user.signature}
+          onSave={handleSignatureSave}
+        />
       </div>
     </div>
   );
