@@ -208,18 +208,19 @@ p {
     left: 3%;
 }
 
-.IDcard-signature {
-    margin-top: auto;
+.IDcard-photo-info .IDcard-signature {
     width: 52px;
     height: 52px;
     position: absolute;
     top: 90%;
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 10;
     display: block;
     object-fit: contain;
     background: transparent;
     mix-blend-mode: normal;
-    margin-top: 20px;
+    margin: 0;
 }
 /* ---------- Шапка: кнопка «назад» ---------- */
 .IDcard-header {
