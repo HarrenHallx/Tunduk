@@ -289,8 +289,8 @@
 
 .profile-signature-preview img {
   width: 100%;
-  max-width: 170px;
-  height: 46px;
+  max-width: 340px;
+  height: 90px;
   object-fit: contain;
   background: transparent;
 }

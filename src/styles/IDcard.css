@@ -210,8 +210,8 @@ p {
 
 .IDcard-signature {
     margin-top: auto;
-    width: 100px;
-    height: 100px;
+    width: 52px;
+    height: 52px;
     position: absolute;
     top: 90%;
     z-index: 10;
