@@ -2,47 +2,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Profile.css";
-
-const SIGNATURE_TEMPLATES = [
-  {
-    id: "t1",
-    name: "Шаблон 1",
-    paths: [
-      "M14 56 C 26 28, 48 26, 58 48 C 66 66, 42 72, 46 52 C 50 34, 74 30, 84 52 C 92 68, 118 68, 128 50 C 138 34, 164 40, 176 56 C 186 70, 202 62, 206 46",
-    ],
-  },
-  {
-    id: "t2",
-    name: "Шаблон 2",
-    paths: [
-      "M20 52 C 30 20, 54 16, 64 42 C 72 62, 48 70, 52 48 C 56 32, 80 28, 90 50 C 98 68, 122 68, 132 48",
-      "M20 76 C 72 86, 140 86, 202 70",
-    ],
-  },
-  {
-    id: "t3",
-    name: "Шаблон 3",
-    paths: [
-      "M14 52 C 24 30, 42 28, 50 46 C 56 62, 40 66, 44 48 C 48 34, 66 30, 74 48",
-      "M86 48 C 96 28, 114 26, 124 46 C 132 62, 114 66, 118 48 C 122 34, 142 32, 152 50 C 160 64, 184 62, 194 46",
-    ],
-  },
-  {
-    id: "t4",
-    name: "Шаблон 4",
-    paths: [
-      "M16 58 C 26 18, 40 20, 44 46 C 48 70, 30 74, 34 52 C 38 32, 58 26, 66 50 C 72 68, 92 68, 100 48 C 108 30, 128 34, 138 54 C 146 70, 168 66, 178 48",
-    ],
-  },
-  {
-    id: "t5",
-    name: "Шаблон 5",
-    paths: [
-      "M10 68 C 32 30, 62 20, 82 46 C 98 66, 122 68, 140 48 C 158 28, 184 36, 204 54",
-      "M40 78 C 90 86, 140 86, 190 74",
-    ],
-  },
-];
+import SIGNATURE_TEMPLATES from "../data/signatureTemplates";
 
 function SignaturePad({ signature, onSave }) {
   const canvasRef = useRef(null);
@@ -218,14 +178,17 @@ function SignaturePad({ signature, onSave }) {
   };
 
   const applyTemplate = (template) => {
+    const vb = template.viewBox.split(/\s+/).map(Number);
+    const vw = vb[2] || 220;
+    const vh = vb[3] || 90;
+
+    const scale = 640 / Math.max(vw, vh);
+    const width = Math.round(vw * scale);
+    const height = Math.round(vh * scale);
+
     const svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90">' +
-      template.paths
-        .map(
-          (d) =>
-            `<path d="${d}" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`
-        )
-        .join("") +
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${template.viewBox}">` +
+      `<path d="${template.d}" fill="#000000" fill-rule="evenodd"/>` +
       "</svg>";
 
     const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
@@ -235,8 +198,6 @@ function SignaturePad({ signature, onSave }) {
 
     img.onload = () => {
       const canvas = document.createElement("canvas");
-      const width = 660;
-      const height = 270;
 
       canvas.width = width;
       canvas.height = height;
@@ -317,26 +278,16 @@ function SignaturePad({ signature, onSave }) {
         </span>
 
         <div className="profile-signature-templates-list">
-          {SIGNATURE_TEMPLATES.map((template) => (
+          {SIGNATURE_TEMPLATES.map((template, index) => (
             <button
               key={template.id}
               type="button"
               className="profile-signature-template"
               onClick={() => applyTemplate(template)}
-              aria-label={template.name}
+              aria-label={`Шаблон ${index + 1}`}
             >
-              <svg viewBox="0 0 220 90" preserveAspectRatio="xMidYMid meet">
-                {template.paths.map((d, i) => (
-                  <path
-                    key={i}
-                    d={d}
-                    fill="none"
-                    stroke="#000000"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                ))}
+              <svg viewBox={template.viewBox} preserveAspectRatio="xMidYMid meet">
+                <path d={template.d} fill="#000000" fillRule="evenodd" />
               </svg>
             </button>
           ))}
